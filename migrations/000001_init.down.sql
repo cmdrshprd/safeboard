@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS safeboard.threats;
+DROP SCHEMA IF EXISTS safeboard CASCADE;
