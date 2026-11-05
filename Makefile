@@ -7,12 +7,12 @@ env-up:
 	@docker compose up -d safeboard-postgres
 
 env-down:
-	@docker compose down safeboard-postgres
+	@docker compose down safeboard-postgres port-forwarder
 
 env-cleanup:
 	@read -p "Очистить все volume файлы окружения? Опасность утери данных. [y/N]: " ans; \
 	if [ "$$ans" = "y" ]; then \
-		docker compose down safeboard-postgres && \
+		docker compose down safeboard-postgres port-forwarder && \
 		docker run --rm -v $(PROJECT_ROOT)/out:/data alpine rm -rf /data/pgdata && \
 		echo "Файлы окружения очищены"; \
 	else \
@@ -51,3 +51,6 @@ migrate-action:
 		-path /migrations \
 		-database postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@safeboard-postgres:5432/${POSTGRES_DB}?sslmode=disable \
 		"$(action)"
+
+safeboard-run:
+	@go run cmd/safeboard/main.go
